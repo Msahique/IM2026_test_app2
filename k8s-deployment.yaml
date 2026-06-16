@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: im-test-app2
+  labels:
+    app: im-test-app2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: im-test-app2
+  template:
+    metadata:
+      labels:
+        app: im-test-app2
+    spec:
+      containers:
+        - name: im-test-app2
+          image: msahique/im_test_app2:v1
+          ports:
+            - containerPort: 7002
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 7002
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 7002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
